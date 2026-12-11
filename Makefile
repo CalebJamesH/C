@@ -1,20 +1,20 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 
-program: build/main.o build/length/length.o build/print/print.o build/converter/converter.o
-	$(CC) $(CFLAGS) build/main.o build/length/length.o build/print/print.o build/converter/converter.o -o program
+SRCS = $(shell find src -type f -name "*.c")
+OBJS = $(SRCS:src/%.c=build/%.o)
+DEPS = $(OBJS:.o=.d)
 
-build/main.o: main.c length/length.h print/print.h
-	mkdir -p build && $(CC) $(CFLAGS) -c main.c -o build/main.o
+all: program
 
-build/length/length.o: length/length.c length/length.h
-	mkdir -p build/length/ && $(CC) $(CFLAGS) -c length/length.c -o build/length/length.o
+program: $(OBJS)
+	$(CC) $(OBJS) -o $@
 
-build/print/print.o: print/print.c print/print.h
-	mkdir -p build/print/ && $(CC) $(CFLAGS) -c print/print.c -o build/print/print.o
+build/%.o: src/%.c
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
-build/converter/converter.o: converter/converter.c converter/converter.h
-	mkdir -p build/converter/ && $(CC) $(CFLAGS) -c converter/converter.c -o build/converter/converter.o
+-include $(DEPS)
 
 clean:
 	rm -rf build program
