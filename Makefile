@@ -1,22 +1,22 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 
-program: main.o length/length.o print/print.o converter/converter.o
-	$(CC) $(CFLAGS) main.o length/length.o print/print.o converter/converter.o -o program
+program: build/main.o build/length/length.o build/print/print.o build/converter/converter.o
+	$(CC) $(CFLAGS) build/main.o build/length/length.o build/print/print.o build/converter/converter.o -o program
 
-main.o: main.c length/length.h print/print.h
-	$(CC) $(CFLAGS) -c main.c -o main.o
+build/main.o: main.c length/length.h print/print.h
+	mkdir -p build && $(CC) $(CFLAGS) -c main.c -o build/main.o
 
-length/length.o: length/length.c length/length.h
-	$(CC) $(CFLAGS) -c length/length.c -o length/length.o
+build/length/length.o: length/length.c length/length.h
+	mkdir -p build/length/ && $(CC) $(CFLAGS) -c length/length.c -o build/length/length.o
 
-print/print.o: print/print.c print/print.h
-	$(CC) $(CFLAGS) -c print/print.c -o print/print.o
+build/print/print.o: print/print.c print/print.h
+	mkdir -p build/print/ && $(CC) $(CFLAGS) -c print/print.c -o build/print/print.o
 
-converter/converter.o: converter/converter.c converter/converter.h
-	$(CC) $(CFLAGS) -c converter/converter.c -o converter/converter.o
+build/converter/converter.o: converter/converter.c converter/converter.h
+	mkdir -p build/converter/ && $(CC) $(CFLAGS) -c converter/converter.c -o build/converter/converter.o
 
 clean:
-	rm -f *.o **/*.o program
+	rm -rf build program
 
 .PHONY: clean
