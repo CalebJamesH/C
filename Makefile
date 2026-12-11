@@ -17,6 +17,6 @@ converter/converter.o: converter/converter.c converter/converter.h
 	$(CC) $(CFLAGS) -c converter/converter.c -o converter/converter.o
 
 clean:
-	rm -f main.o length/*.o print/*.o program
+	rm -f *.o **/*.o program
 
 .PHONY: clean
